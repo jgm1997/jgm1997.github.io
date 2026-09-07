@@ -36,13 +36,25 @@ const { title = "Javier González - Backend Engineer" } = Astro.props;
         <span class="font-semibold text-white"
           >jgm1997<span class="text-indigo-400">.github.io</span></span
         >
-        <ul class="flex items-center gap-6 text-sm text-zinc-400">
+        <ul
+          class="flex items-center gap-6 text-sm text-zinc-400 overflow-x-auto scrollbar-none whitespace-nowrap"
+        >
           <li>
             <a href="#about" class="hover:text-white transition-colors">About</a
             >
           </li>
           <li>
+            <a href="#experience" class="hover:text-white transition-colors"
+              >Experience</a
+            >
+          </li>
+          <li>
             <a href="#stack" class="hover:text-white transition-colors">Stack</a
+            >
+          </li>
+          <li>
+            <a href="#projects" class="hover:text-white transition-colors"
+              >Projects</a
             >
           </li>
           <li>
