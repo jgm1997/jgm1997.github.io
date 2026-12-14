@@ -14,7 +14,9 @@ const formspreeUrl = import.meta.env.FORMSPREE_URL;
     <form id="contact-form" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="space-y-1">
-          <label for="name" class="text-zinc-400 text-sm">Name</label>
+          <label for="name" class="text-zinc-400 text-sm">
+            Name
+          </label>
           <input
             type="text"
             id="name"
@@ -26,7 +28,9 @@ const formspreeUrl = import.meta.env.FORMSPREE_URL;
         </div>
 
         <div class="space-y-1">
-          <label for="email" class="text-zinc-400 text-sm">Email</label>
+          <label for="email" class="text-zinc-400 text-sm">
+            Email
+          </label>
           <input
             type="email"
             id="email"
@@ -39,7 +43,9 @@ const formspreeUrl = import.meta.env.FORMSPREE_URL;
       </div>
 
       <div class="space-y-1">
-        <label for="message" class="text-zinc-400 text-sm">Message</label>
+        <label for="message" class="text-zinc-400 text-sm">
+          Message
+        </label>
         <textarea
           id="message"
           name="message"
@@ -53,8 +59,9 @@ const formspreeUrl = import.meta.env.FORMSPREE_URL;
         type="submit"
         id="submit-btn"
         class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition-colors"
-        >Send message</button
       >
+        Send message
+      </button>
 
       <!-- Status messages -->
       <p id="success-msg" class="hidden text-green-400 text-sm text-center">

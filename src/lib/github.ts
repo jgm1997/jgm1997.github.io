@@ -8,7 +8,9 @@ function getAuthHeaders(): Record<string, string> {
 
 export async function getRepos() {
   if (!GITHUB_USERNAME) {
-    console.warn("GITHUB_USERNAME is not set; returning empty repository list.");
+    console.warn(
+      "GITHUB_USERNAME is not set; returning empty repository list.",
+    );
     return [];
   }
 
@@ -17,7 +19,9 @@ export async function getRepos() {
 
   // Public repositories can be fetched without auth; retry once if token is invalid.
   if (res.status === 401 && GITHUB_TOKEN) {
-    console.warn("Invalid GITHUB_TOKEN for repos endpoint; retrying without auth.");
+    console.warn(
+      "Invalid PORTFOLIO_GITHUB_TOKEN for repos endpoint; retrying without auth.",
+    );
     res = await fetch(url);
   }
 
@@ -36,7 +40,9 @@ export async function getContributions() {
   }
 
   if (!GITHUB_TOKEN) {
-    console.warn("GITHUB_TOKEN is not set; skipping contributions query.");
+    console.warn(
+      "PORTFOLIO_GITHUB_TOKEN is not set; skipping contributions query.",
+    );
     return null;
   }
 
@@ -69,7 +75,9 @@ export async function getContributions() {
   });
 
   if (!res.ok) {
-    console.error(`GitHub GraphQL error while fetching contributions: ${res.status}`);
+    console.error(
+      `GitHub GraphQL error while fetching contributions: ${res.status}`,
+    );
     return null;
   }
 

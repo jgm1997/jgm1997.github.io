@@ -1,6 +1,7 @@
 ---
 import ContactForm from "../components/ContactForm.astro";
 import ContribGraph from "../components/ContribGraph.astro";
+import Education from "../components/Education.astro";
 import Experience from "../components/Experience.astro";
 import GithubRepos from "../components/GithubRepos.astro";
 import Hero from "../components/Hero.astro";
@@ -14,11 +15,28 @@ const contributions = await getContributions();
 ---
 
 <BaseLayout>
-    <div id="about"><Hero/></div>
-    <div id="experience"><Experience /></div>
-    <div id="stack"><TechStack /></div>
-    <div id="projects"><Projects /></div>
-    <div id="repos"><GithubRepos repos={repos} /></div>
-    <div id="contributions"><ContribGraph data={contributions} /></div>
-    <div id="contact"><ContactForm /></div>
+  <div id="about">
+    <Hero />
+  </div>
+  <div id="experience">
+    <Experience />
+  </div>
+  <div id="education">
+    <Education />
+  </div>
+  <div id="stack">
+    <TechStack />
+  </div>
+  <div id="projects">
+    <Projects />
+  </div>
+  <div id="repos">
+    <GithubRepos repos={repos} />
+  </div>
+  <div id="contributions">
+    <ContribGraph data={contributions} />
+  </div>
+  <div id="contact">
+    <ContactForm />
+  </div>
 </BaseLayout>

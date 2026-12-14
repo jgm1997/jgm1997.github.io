@@ -1,18 +1,29 @@
 ---
 const roles = [
   {
+    title: "Software Engineer",
+    company: "Independent Projects",
+    location: "Palma, Spain · Remote",
+    period: "Sep 2026 – Present",
+    current: true,
+    bullets: [
+      "passport_reader: e-passport verifier with NFC chip reading and server-side PKI validation (see Projects).",
+      "Created a personal PWA for tracking personal expenses as a replacement for a spreadsheet.",
+      "Rebuilding the training app of a personal trainer (real client), currently at prototype stage.",
+    ],
+  },
+  {
     title: "Backend Engineer",
     company: "OmniAccess / Marlink Group",
     location: "Palma, Spain",
     period: "Jun 2025 – Sep 2026",
     current: false,
     bullets: [
-      "Designed and built three production microservices from scratch for release orchestration, third-party VM integration and device management within an asynchronous Python/RabbitMQ platform.",
-      "Built the device-management service around a dynamic JSON Schema registry, supporting six hardware technology families through extensible handlers rather than core changes, with 5.4k+ lines of automated tests.",
-      "Became the largest contributor to the platform's public NestJS/TypeScript API, adding 70 HTTP endpoints and contributing to multi-tenant isolation, API versioning, modularisation and security hardening.",
-      "Delivered cross-service platform changes spanning up to nine services, including a coordinated framework upgrade across eight independently deployed microservices.",
-      "Designed content-hash-based configuration-drift detection for the provisioning orchestrator, using selective field exclusion, asynchronous backfill and bounded concurrency.",
-      "Extended ownership through delivery and deployment across six environments using Ansible, Docker Swarm and Kubernetes/Kustomize, while contributing to shared GitLab CI pipelines.",
+      "Designed and built three production microservices from scratch (release orchestration, third-party VM integration, device management) on an asynchronous Python/RabbitMQ platform.",
+      "Built the device-management service on a dynamic JSON Schema registry, supporting six hardware technology families through extensible handlers instead of core changes, backed by 5.4k+ lines of automated tests.",
+      "Largest contributor to the platform's public NestJS/TypeScript API: 70 HTTP endpoints, multi-tenant isolation, API versioning, modularisation and security hardening.",
+      "Designed content-hash-based configuration-drift detection for the provisioning orchestrator, separating meaningful changes from non-functional differences (selective field exclusion, async backfill, bounded concurrency).",
+      "Delivered cross-service changes spanning up to nine services (incl. a coordinated framework upgrade across eight microservices) and deployments across six environments with Ansible, Docker Swarm, Kubernetes/Kustomize and shared GitLab CI pipelines.",
     ],
   },
   {
@@ -22,16 +33,15 @@ const roles = [
     period: "Feb 2023 – Jun 2025",
     current: false,
     bullets: [
-      "Became the largest contributor among 12 contributors to a NestJS product API for cruise and fleet operations, adding 72 HTTP endpoints and owning the fleet, vessel and cruise domains.",
-      "Built a multi-dimensional telemetry analytics layer for WAN/LAN consumption across fleets, vessels, cruises, regions, applications and interfaces, including temporal rollups, peak usage and contracted-quota ratios.",
-      "Designed and evolved the API's Redis caching strategy using composite keys, differentiated TTLs and selective invalidation, deliberately bypassing cache where real-time freshness took priority.",
-      "Progressed from maintaining established systems to designing production services from scratch, including an asset-lifecycle microservice maintained for roughly two years.",
-      "Authored 32 production schema migrations against a shared declarative data platform of more than 900 models.",
+      "Largest contributor among 12 to the NestJS product API for cruise and fleet operations: 72 HTTP endpoints and ownership of the fleet, vessel and cruise domains.",
+      "Built a multi-dimensional telemetry analytics layer for WAN/LAN consumption (fleets, vessels, cruises, regions, applications, interfaces) with temporal rollups, peak usage and contracted-quota ratios.",
+      "Designed the API's Redis caching strategy: composite keys, differentiated TTLs and selective invalidation, bypassing cache where real-time freshness mattered.",
+      "Designed production services from scratch, including an asset-lifecycle microservice maintained for about two years, and authored 32 schema migrations on a shared declarative data platform of 900+ models.",
     ],
   },
   {
-    title: "Software Engineering Intern",
-    company: "OmniAccess",
+    title: "Development Intern",
+    company: "OmniAccess / Marlink Group",
     location: "Palma, Spain",
     period: "Aug 2022 – Feb 2023",
     current: false,
@@ -51,37 +61,35 @@ const roles = [
   </div>
 
   <div class="space-y-4">
-    {
-      roles.map((role) => (
-        <div class="p-5 rounded-xl bg-zinc-800 border border-zinc-700">
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <div>
-              <h3 class="font-semibold text-white">
-                {role.title}
-                {role.current && (
-                  <span class="ml-2 align-middle text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                    Current
-                  </span>
-                )}
-              </h3>
-              <p class="text-sm text-indigo-400 mt-0.5">
-                {role.company}
-                <span class="text-zinc-500"> · {role.location}</span>
-              </p>
-            </div>
-            <span class="text-xs text-zinc-400 shrink-0">{role.period}</span>
+    {roles.map((role) => (
+      <div class="p-5 rounded-xl bg-zinc-800 border border-zinc-700">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <div>
+            <h3 class="font-semibold text-white">
+              {role.title}
+              {role.current && (
+                <span class="ml-2 align-middle text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  Current
+                </span>
+              )}
+            </h3>
+            <p class="text-sm text-indigo-400 mt-0.5">
+              {role.company}
+              <span class="text-zinc-500"> · {role.location}</span>
+            </p>
           </div>
-
-          <ul class="mt-4 space-y-2">
-            {role.bullets.map((bullet) => (
-              <li class="flex gap-2.5 text-zinc-400 text-sm leading-relaxed">
-                <span class="text-indigo-400 shrink-0 select-none">–</span>
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
+          <span class="text-xs text-zinc-400 shrink-0">{role.period}</span>
         </div>
-      ))
-    }
+
+        <ul class="mt-4 space-y-2">
+          {role.bullets.map((bullet) => (
+            <li class="flex gap-2.5 text-zinc-400 text-sm leading-relaxed">
+              <span class="text-indigo-400 shrink-0 select-none">–</span>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
 </section>

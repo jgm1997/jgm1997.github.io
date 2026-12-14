@@ -1,11 +1,18 @@
 ---
 const projects = [
   {
+    name: "passport_reader",
+    repo: "https://github.com/jgm1997/passport_reader",
+    tech: ["Flutter", "Python", "FastAPI", "Kotlin", "GitHub Actions"],
+    description:
+      "ICAO 9303 e-passport verifier: on-device MRZ OCR, NFC chip access (PACE/BAC) and Chip Authentication against cloned chips. FastAPI Passive Authentication backend that validates the SOD signature and the certificate chain up to the issuing country's CSCA, with CRL revocation. Pinned-CA TLS and in-memory-only data; Pytest suite over synthetic PKIs and CI on GitHub Actions.",
+  },
+  {
     name: "pulse",
     repo: "https://github.com/jgm1997/pulse",
     tech: ["Go", "GCP", "Pub/Sub", "Firestore", "Cloud Run"],
     description:
-      "Event-driven analytics ingestion API using Pub/Sub for decoupled processing, Firestore for atomic count aggregation and Cloud Storage for archival, with goroutine-based concurrent message handling. Deployed live on Cloud Run.",
+      "Event-driven analytics ingestion API using Pub/Sub for decoupled processing, Firestore for atomic aggregation and Cloud Storage for archival, with goroutine-based concurrent message handling. Deployed live on Cloud Run.",
   },
   {
     name: "watchdog",
@@ -20,13 +27,6 @@ const projects = [
     tech: ["Java", "Spring Boot", "PostgreSQL", "AWS S3", "SQS"],
     description:
       "Backend service with asynchronous click analytics via SQS and S3, covered by Docker Compose configuration and integration tests.",
-  },
-  {
-    name: "minipool",
-    repo: "https://github.com/jgm1997/minipool",
-    tech: ["Java", "BlockingQueue", "AtomicInteger"],
-    description:
-      "JDBC connection pool built from scratch using BlockingQueue, AtomicInteger and ScheduledExecutorService, validated under 50 concurrent threads.",
   },
   {
     name: "ledger",
@@ -47,32 +47,30 @@ const projects = [
   </div>
 
   <div class="space-y-4">
-    {
-      projects.map((project) => (
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group block p-5 rounded-xl bg-zinc-800 border border-zinc-700 hover:border-indigo-500 transition-colors"
-        >
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-            <h3 class="font-semibold text-white group-hover:text-indigo-400 transition-colors">
-              {project.name}
-            </h3>
-            <div class="flex flex-wrap gap-1 sm:justify-end">
-              {project.tech.map((tech) => (
-                <span class="text-xs px-2 py-0.5 rounded-full bg-zinc-700 text-zinc-300">
-                  {tech}
-                </span>
-              ))}
-            </div>
+    {projects.map((project) => (
+      <a
+        href={project.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group block p-5 rounded-xl bg-zinc-800 border border-zinc-700 hover:border-indigo-500 transition-colors"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <h3 class="font-semibold text-white group-hover:text-indigo-400 transition-colors">
+            {project.name}
+          </h3>
+          <div class="flex flex-wrap gap-1 sm:justify-end">
+            {project.tech.map((tech) => (
+              <span class="text-xs px-2 py-0.5 rounded-full bg-zinc-700 text-zinc-300">
+                {tech}
+              </span>
+            ))}
           </div>
+        </div>
 
-          <p class="text-zinc-400 text-sm leading-relaxed mt-3">
-            {project.description}
-          </p>
-        </a>
-      ))
-    }
+        <p class="text-zinc-400 text-sm leading-relaxed mt-3">
+          {project.description}
+        </p>
+      </a>
+    ))}
   </div>
 </section>

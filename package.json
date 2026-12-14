@@ -17,5 +17,9 @@
     "astro-icon": "^1.1.5",
     "simple-icons": "^16.17.0",
     "tailwindcss": "^4.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "sharp@0.34.5": true
   }
 }

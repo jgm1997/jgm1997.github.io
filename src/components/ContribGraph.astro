@@ -49,34 +49,30 @@ const days = ["Mon", "", "Wed", "", "Fri", "", ""];
   <div class="bg-zinc-800 border border-zinc-700 rounded-xl p-6 space-y-4">
     <!-- Total count -->
     <p class="text-zinc-400 text-sm">
-      <span class="text-white font-semibold">{total}</span> contributions in the last
-      year
+      <span class="text-white font-semibold">{total}</span> contributions in the
+      last year
     </p>
 
     <!-- Graph -->
     <div class="flex gap-0.75 overflow-x-auto pb-2 scrollbar-none">
       <!-- Day labels -->
       <div class="flex flex-col gap-0.75 pr-2 shrink-0 mt-px">
-        {
-          days.map((day) => (
-            <span class="text-zinc-500 text-xs h-3 leading-3">{day}</span>
-          ))
-        }
+        {days.map((day) => (
+          <span class="text-zinc-500 text-xs h-3 leading-3">{day}</span>
+        ))}
       </div>
 
       <!-- Weeks -->
-      {
-        weeks.map((week) => (
-          <div class="flex flex-col gap-0.75 shrink-0">
-            {week.contributionDays.map((day) => (
-              <div
-                class={`w-3 h-3 rounded-sm ${getColor(day.contributionCount)}`}
-                title={`${day.date}: ${day.contributionCount} contributions`}
-              />
-            ))}
-          </div>
-        ))
-      }
+      {weeks.map((week) => (
+        <div class="flex flex-col gap-0.75 shrink-0">
+          {week.contributionDays.map((day) => (
+            <div
+              class={`w-3 h-3 rounded-sm ${getColor(day.contributionCount)}`}
+              title={`${day.date}: ${day.contributionCount} contributions`}
+            />
+          ))}
+        </div>
+      ))}
     </div>
 
     <!-- Legend -->
